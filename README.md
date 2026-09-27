@@ -1,0 +1,2 @@
+# group17-gnb-classifier
+THIS IS THE MAIN REPO FOR THE OOP GROUP 17 PROJECT
