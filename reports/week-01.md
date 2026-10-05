@@ -27,9 +27,9 @@ For a new sample x, we compute a score for each class c and pick the class with 
 | 2. Olanya Steven | Training (priors, means, variances) | `src/gnb_training.cpp` |
 | 3. Naturinda Mackline | Inference (Gaussian density, prediction) | `src/gnb_inference.cpp` |
 | 4. Kiyingi David Mark | Evaluation metrics | `src/metrics.cpp`, `include/group17-gnb/metrics.h` |
-| 5 Lyndon Bwwambale| Testing & scikit-learn reference values | `tests/` |
+| 5 Lyndon Bwambale| Testing & scikit-learn reference values | `tests/` |
 | 6. Mbahimba maria| Report & documentation | `reports/` |
-| 7. Peter Gwori Stephen  | Integration, CMake, code review | `CMakeLists.txt`, `examples/main.cpp`, `types.h`, `gaussian_nb.h` |
+| 7. Peter Gowri Stephen  | Integration, CMake, code review | `CMakeLists.txt`, `examples/main.cpp`, `types.h`, `gaussian_nb.h` |
 
 ## 4. Week 1 completed
 - Repository folder structure created (`include`, `src`, `tests`, `examples`, `reports`).
