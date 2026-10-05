@@ -24,10 +24,10 @@ For a new sample x, we compute a score for each class c and pick the class with 
 | Member | Area | Files |
 |---|---|---|
 | 1. Amujo Martha Erute | Data loading & preprocessing | `src/dataset.cpp`, `include/group17-gnb/dataset.h` |
-| 2. Olanya Steven | Training (priors, means, variances) | `src/gnb_training.cpp` |
+| 2. Olanya Steven | Training (priors, means, variances) | `src/gnb_training.cpp`, `test/test_trainin.cpp` |
 | 3. Naturinda Mackline | Inference (Gaussian density, prediction) | `src/gnb_inference.cpp` |
 | 4. Kiyingi David Mark | Evaluation metrics | `src/metrics.cpp`, `include/group17-gnb/metrics.h` |
-| 5 Lyndon Bwambale| Testing & scikit-learn reference values | `tests/` |
+| 5 Lyndon Bwambale| Testing & scikit-learn reference values | `tests/test_utils.h`|
 | 6. Mbahimba maria| Report & documentation | `reports/` |
 | 7. Peter Gowri Stephen  | Integration, CMake, code review | `CMakeLists.txt`, `examples/main.cpp`, `types.h`, `gaussian_nb.h` |
 
