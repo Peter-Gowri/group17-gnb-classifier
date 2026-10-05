@@ -23,13 +23,13 @@ For a new sample x, we compute a score for each class c and pick the class with 
 ## 3. Team responsibilities
 | Member | Area | Files |
 |---|---|---|
-| 1 | Data loading & preprocessing | `src/dataset.cpp`, `include/group17-gnb/dataset.h` |
-| 2 | Training (priors, means, variances) | `src/gnb_training.cpp` |
-| 3 | Inference (Gaussian density, prediction) | `src/gnb_inference.cpp` |
-| 4 | Evaluation metrics | `src/metrics.cpp`, `include/group17-gnb/metrics.h` |
-| 5 | Testing & scikit-learn reference values | `tests/` |
-| 6 | Report & documentation | `reports/` |
-| 7 | Integration, CMake, code review | `CMakeLists.txt`, `examples/main.cpp`, `types.h`, `gaussian_nb.h` |
+| 1. Amujo Martha Erute | Data loading & preprocessing | `src/dataset.cpp`, `include/group17-gnb/dataset.h` |
+| 2. Olanya Steven | Training (priors, means, variances) | `src/gnb_training.cpp` |
+| 3. Naturinda Mackline | Inference (Gaussian density, prediction) | `src/gnb_inference.cpp` |
+| 4. Kiyingi David Mark | Evaluation metrics | `src/metrics.cpp`, `include/group17-gnb/metrics.h` |
+| 5 Lyndon Bwwambale| Testing & scikit-learn reference values | `tests/` |
+| 6. Mbahimba maria| Report & documentation | `reports/` |
+| 7. Peter Gwori Stephen  | Integration, CMake, code review | `CMakeLists.txt`, `examples/main.cpp`, `types.h`, `gaussian_nb.h` |
 
 ## 4. Week 1 completed
 - Repository folder structure created (`include`, `src`, `tests`, `examples`, `reports`).
@@ -50,4 +50,11 @@ For a new sample x, we compute a score for each class c and pick the class with 
 | 6 | Final report, code cleanup, presentation |
 
 ## 6. Challenges / notes
-(Add anything the team found difficult this week, e.g. learning Git branches and pull requests.)
+1. *Coordination of the work:* Seven members with different skill levels
+   and schedules made it hard to split tasks evenly and keep everyone
+   in sync. Harder tasks were assigned to pairs rather than individuals.
+2. *No shared repository at the start:* The group had to set up Git/GitHub
+   and agree on the folder structure (include/, src/, tests/) before
+   anyone could contribute code.
+3. *Choosing the dataset:* The group debated several options and settled
+   on the Iris dataset to keep the scope manageable.
