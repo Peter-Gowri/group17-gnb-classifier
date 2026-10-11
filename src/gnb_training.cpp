@@ -1,4 +1,4 @@
-// gnb_training.cpp steven Olanya
+// gnb_training.cpp -- MEMBER 2
 #include <algorithm>
 #include <stdexcept>
 
@@ -33,7 +33,6 @@ void GaussianNB::computeMeans(const Matrix& X, const Labels& y) {
             if (counts[c] > 0) means_[c][j] /= counts[c];
 }
 
-// Week 1 stretch goal: Member 2 may also submit this (needs computeMeans() called first).
 void GaussianNB::computeVariances(const Matrix& X, const Labels& y) {
     if (means_.empty()) throw std::logic_error("Call computeMeans() before computeVariances()");
     variances_.assign(numClasses_, Vector(numFeatures_, 0.0));
@@ -51,4 +50,19 @@ void GaussianNB::computeVariances(const Matrix& X, const Labels& y) {
             if (counts[c] > 0) variances_[c][j] /= counts[c];  // population variance (same as sklearn)
             variances_[c][j] += epsilon_;                      // avoid divide-by-zero later
         }
+}
+
+// Week 2: full training. Checks the input, then runs the three steps in order.
+void GaussianNB::fit(const Matrix& X, const Labels& y) {
+    if (X.empty()) throw std::invalid_argument("fit: X is empty");
+    if (X.size() != y.size()) throw std::invalid_argument("fit: X and y have different sizes");
+    if (X[0].empty()) throw std::invalid_argument("fit: samples have no features");
+    for (size_t i = 0; i < X.size(); ++i) {
+        if (X[i].size() != X[0].size()) throw std::invalid_argument("fit: rows have different lengths");
+        if (y[i] < 0) throw std::invalid_argument("fit: class ids must be >= 0");
+    }
+    computePriors(y);
+    computeMeans(X, y);
+    computeVariances(X, y);
+    fitted_ = true;
 }
