@@ -1,18 +1,18 @@
-// dataset.h -- MEMBER 1
+// dataset.h -- Amujo martha
 #pragma once
+#include <utility>
+
 #include "types.h"
 
 // Reads a CSV: features in every column but the last, class label in the last column.
 // Label text is mapped to ids 0..K-1 in order of first appearance.
-// Week 2: input is validated. Instead of skipping bad rows, it throws
-// std::runtime_error (with the line number) when:
-//   - the file can't be opened
-//   - the file is empty (no data rows)
-//   - a row has the wrong number of columns
-//   - a feature value is empty, non-numeric or not finite
-//   - a class label is missing
-// Blank lines are ignored. Callers should catch std::runtime_error.
+// Rows with missing/non-numeric values are skipped. Throws std::runtime_error if the file can't be opened.
 Dataset loadCSV(const std::string& path, bool hasHeader = true);
 
 // Prints the first n rows (features + class name) to stdout.
 void printHead(const Dataset& data, int n = 5);
+
+// Stratified split: every class is split in the same proportion, so train and test both contain all classes.
+// testRatio must be strictly between 0 and 1. The same seed always gives the same split.
+// Returns {train, test}; both keep classNames and featureNames.
+std::pair<Dataset, Dataset> trainTestSplit(const Dataset& data, double testRatio = 0.2, unsigned seed = 42);
