@@ -1,13 +1,18 @@
-// metrics.cpp
+// metrics.cpp -- MEMBER 4
 #include "group17-gnb/metrics.h"
 
+#include <cmath>
 #include <iomanip>
 #include <stdexcept>
 
 ConfusionMatrix confusionMatrix(const Labels& yTrue, const Labels& yPred, int numClasses) {
     if (yTrue.size() != yPred.size()) throw std::invalid_argument("yTrue and yPred size mismatch");
     ConfusionMatrix cm(numClasses, std::vector<int>(numClasses, 0));
-    for (size_t i = 0; i < yTrue.size(); ++i) cm[yTrue[i]][yPred[i]]++;
+    for (size_t i = 0; i < yTrue.size(); ++i) {
+        if (yTrue[i] < 0 || yTrue[i] >= numClasses || yPred[i] < 0 || yPred[i] >= numClasses)
+            throw std::out_of_range("confusionMatrix: class id outside 0..numClasses-1");
+        cm[yTrue[i]][yPred[i]]++;
+    }
     return cm;
 }
 
@@ -70,4 +75,32 @@ void printReport(const ConfusionMatrix& cm, const std::vector<ClassMetrics>& m,
     ClassMetrics avg = macroAverage(m);
     out << "  " << std::setw(12) << std::left << "macro avg" << std::right << std::setw(11) << avg.precision
         << std::setw(9) << avg.recall << std::setw(9) << avg.f1 << std::setw(9) << avg.support << "\n";
+}
+
+ClassMetrics weightedAverage(const std::vector<ClassMetrics>& m) {
+    ClassMetrics avg = {0.0, 0.0, 0.0, 0};
+    int total = 0;
+    for (size_t i = 0; i < m.size(); ++i) total += m[i].support;
+    if (total == 0) return avg;
+    for (size_t i = 0; i < m.size(); ++i) {
+        double w = static_cast<double>(m[i].support) / total;  // a class with more samples counts for more
+        avg.precision += w * m[i].precision;
+        avg.recall += w * m[i].recall;
+        avg.f1 += w * m[i].f1;
+    }
+    avg.support = total;
+    return avg;
+}
+
+Summary summarize(const std::vector<double>& values) {
+    if (values.empty()) throw std::invalid_argument("summarize: no values");
+    Summary s = {0.0, 0.0};
+    for (size_t i = 0; i < values.size(); ++i) s.mean += values[i];
+    s.mean /= static_cast<double>(values.size());
+    if (values.size() > 1) {
+        double sq = 0.0;
+        for (size_t i = 0; i < values.size(); ++i) sq += (values[i] - s.mean) * (values[i] - s.mean);
+        s.stddev = std::sqrt(sq / static_cast<double>(values.size() - 1));
+    }
+    return s;
 }
