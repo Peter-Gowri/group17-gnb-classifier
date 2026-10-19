@@ -1,4 +1,4 @@
-// gnb_inference.cpp -- MEMBER 3
+// gnb_inference.cpp -- NATURINDA MACKLINE
 #include <cmath>
 #include <limits>
 #include <stdexcept>
@@ -7,6 +7,7 @@
 
 double GaussianNB::logGaussianPdf(double x, double mean, double var) {
     const double PI = 3.14159265358979323846;
+    if (var < 1e-300) var = 1e-300;  // a zero (or negative) variance would give NaN; this keeps the result finite
     double diff = x - mean;
     return -0.5 * std::log(2.0 * PI * var) - (diff * diff) / (2.0 * var);
 }
@@ -42,5 +43,31 @@ Labels GaussianNB::predict(const Matrix& X) const {
     Labels out;
     out.reserve(X.size());
     for (size_t i = 0; i < X.size(); ++i) out.push_back(predict(X[i]));
+    return out;
+}
+
+// Softmax of the log scores. We subtract the largest score first: exp(-1000) is 0 on a computer,
+// but exp(score - largest) always has a term equal to exp(0) = 1, so the sum can never be 0.
+Vector GaussianNB::predictProba(const Vector& x) const {
+    Vector scores = logPosteriors(x);
+    double largest = -std::numeric_limits<double>::infinity();
+    for (size_t c = 0; c < scores.size(); ++c)
+        if (scores[c] > largest) largest = scores[c];
+    if (std::isinf(largest)) return priors_;  // no class can explain x: fall back to the priors
+
+    Vector p(scores.size(), 0.0);
+    double sum = 0.0;
+    for (size_t c = 0; c < scores.size(); ++c) {
+        p[c] = std::exp(scores[c] - largest);  // exp(-inf) = 0 for classes that never occurred
+        sum += p[c];
+    }
+    for (size_t c = 0; c < p.size(); ++c) p[c] /= sum;
+    return p;
+}
+
+Matrix GaussianNB::predictProba(const Matrix& X) const {
+    Matrix out;
+    out.reserve(X.size());
+    for (size_t i = 0; i < X.size(); ++i) out.push_back(predictProba(X[i]));
     return out;
 }
