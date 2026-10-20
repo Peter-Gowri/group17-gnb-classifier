@@ -3,9 +3,9 @@
 
 #include <algorithm>
 #include <cmath>
-#include <random>
 #include <fstream>
 #include <iostream>
+#include <random>
 #include <sstream>
 #include <stdexcept>
 
@@ -24,40 +24,61 @@ static std::vector<std::string> splitLine(const std::string& line) {
     return out;
 }
 
+// Excel saves "CSV UTF-8" files with 3 invisible bytes at the start. They would stick to the first column name.
+static void stripBOM(std::string& s) {
+    if (s.size() >= 3 && static_cast<unsigned char>(s[0]) == 0xEF && static_cast<unsigned char>(s[1]) == 0xBB &&
+        static_cast<unsigned char>(s[2]) == 0xBF)
+        s.erase(0, 3);
+}
+
 Dataset loadCSV(const std::string& path, bool hasHeader) {
-    std::ifstream file(path);
+    std::ifstream file(path.c_str());
     if (!file) throw std::runtime_error("Cannot open file: " + path);
 
     Dataset data;
     std::string line;
-
-    if (hasHeader && std::getline(file, line)) {
-        auto cols = splitLine(line);
-        for (size_t i = 0; i + 1 < cols.size(); ++i) data.featureNames.push_back(cols[i]);
-    }
+    bool firstLine = true;
+    bool haveExpected = false;
+    size_t expectedFeatures = 0;
 
     while (std::getline(file, line)) {
+        if (firstLine) stripBOM(line);
+        bool isHeader = firstLine && hasHeader;
+        firstLine = false;
         if (trim(line).empty()) continue;
-        auto cells = splitLine(line);
+
+        std::vector<std::string> cells = splitLine(line);
+        if (isHeader) {
+            for (size_t i = 0; i + 1 < cells.size(); ++i) data.featureNames.push_back(cells[i]);
+            if (cells.size() >= 2) {
+                expectedFeatures = cells.size() - 1;
+                haveExpected = true;
+            }
+            continue;
+        }
         if (cells.size() < 2) continue;
+        if (haveExpected && cells.size() - 1 != expectedFeatures) continue;  // ragged row
 
         Vector row;
         bool ok = true;
-        for (size_t i = 0; i + 1 < cells.size(); ++i) {
+        for (size_t i = 0; i + 1 < cells.size() && ok; ++i) {
             try {
                 size_t used = 0;
                 double v = std::stod(cells[i], &used);
-                if (used != cells[i].size()) ok = false;  // e.g. "3.4abc"
+                if (used != cells[i].size() || std::isnan(v) || std::isinf(v)) ok = false;  // "3.4abc", "nan", "inf"
                 row.push_back(v);
             } catch (...) {
                 ok = false;  // empty or non-numeric -> missing value
             }
-            if (!ok) break;
         }
         const std::string& label = cells.back();
         if (!ok || label.empty()) continue;  // skip rows with missing values
 
-        auto it = std::find(data.classNames.begin(), data.classNames.end(), label);
+        if (!haveExpected) {
+            expectedFeatures = cells.size() - 1;
+            haveExpected = true;
+        }
+        std::vector<std::string>::iterator it = std::find(data.classNames.begin(), data.classNames.end(), label);
         int id = static_cast<int>(it - data.classNames.begin());
         if (it == data.classNames.end()) data.classNames.push_back(label);
 
@@ -70,7 +91,7 @@ Dataset loadCSV(const std::string& path, bool hasHeader) {
 void printHead(const Dataset& data, int n) {
     int rows = std::min<int>(n, static_cast<int>(data.X.size()));
     for (int i = 0; i < rows; ++i) {
-        for (double v : data.X[i]) std::cout << v << "\t";
+        for (size_t j = 0; j < data.X[i].size(); ++j) std::cout << data.X[i][j] << "\t";
         std::cout << "-> " << data.classNames[data.y[i]] << "\n";
     }
 }
@@ -115,4 +136,49 @@ std::pair<Dataset, Dataset> trainTestSplit(const Dataset& data, double testRatio
         test.y.push_back(data.y[testIdx[k]]);
     }
     return std::make_pair(train, test);
+}
+
+std::vector<std::pair<Dataset, Dataset> > kFoldSplit(const Dataset& data, int k, unsigned seed) {
+    if (data.X.empty() || data.X.size() != data.y.size())
+        throw std::invalid_argument("Dataset is empty or X and y sizes differ");
+    if (k < 2 || static_cast<size_t>(k) > data.X.size())
+        throw std::invalid_argument("kFoldSplit: k must be between 2 and the number of samples");
+
+    // 1. Group row numbers by class and shuffle each class
+    std::vector<std::vector<size_t> > byClass(data.numClasses());
+    for (size_t i = 0; i < data.y.size(); ++i) byClass[data.y[i]].push_back(i);
+    std::mt19937 rng(seed);
+
+    // 2. Deal the rows out to the folds like cards. The counter keeps going from one class to the next,
+    //    so every class AND the whole data set are spread evenly (fold sizes differ by at most 1).
+    std::vector<int> foldOf(data.X.size(), 0);
+    int next = 0;
+    for (size_t c = 0; c < byClass.size(); ++c) {
+        std::shuffle(byClass[c].begin(), byClass[c].end(), rng);
+        for (size_t i = 0; i < byClass[c].size(); ++i) {
+            foldOf[byClass[c][i]] = next;
+            next = (next + 1) % k;
+        }
+    }
+
+    // 3. Visit the rows in random order so the classes are mixed inside each fold
+    std::vector<size_t> order(data.X.size());
+    for (size_t i = 0; i < order.size(); ++i) order[i] = i;
+    std::shuffle(order.begin(), order.end(), rng);
+
+    // 4. Fold f: rows dealt to f are the test set, all other rows are the training set
+    std::vector<std::pair<Dataset, Dataset> > folds(k);
+    for (int f = 0; f < k; ++f) {
+        Dataset& train = folds[f].first;
+        Dataset& test = folds[f].second;
+        train.classNames = test.classNames = data.classNames;
+        train.featureNames = test.featureNames = data.featureNames;
+        for (size_t o = 0; o < order.size(); ++o) {
+            size_t i = order[o];
+            Dataset& target = (foldOf[i] == f) ? test : train;
+            target.X.push_back(data.X[i]);
+            target.y.push_back(data.y[i]);
+        }
+    }
+    return folds;
 }
