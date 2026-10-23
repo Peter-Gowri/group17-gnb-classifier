@@ -4,8 +4,8 @@ Design and Implementation of a Gaussian Naive Bayes Classifier from Scratch in C
 
 | | |
 |---|---|
-| **Name** | |
-| **Registration number** | |
+| **Name** | AMUJO MARTHA ERUTE|
+| **Registration number** |25/U/O8685/PS |
 | **Group** | 17 – Gaussian Naive Bayes in C++ |
 | **Member number** | 1 |
 | **Role** | Data loading and preprocessing |
@@ -81,4 +81,4 @@ If the file cannot be opened, the function throws `std::runtime_error` with a cl
 
 Add the stratified train/test split (`trainTestSplit`) and make the loader handle messy data: blank lines, missing values, rows with the wrong number of columns, and the invisible marker Excel adds at the start of a CSV file.
 
-Name: ______________________    Reg. No.: ____________    Signature: ______________
+Name: ____________AMUJO MARTHA ERUTE__________    Reg. No.: ______25/U/08685/PS______
