@@ -1,4 +1,4 @@
-// evaluation.cpp -- MEMBER 7 (Week 3)
+// evaluation.cpp -- PETER GOWRI (Week 3)
 #include "group17-gnb/evaluation.h"
 
 #include <iomanip>
