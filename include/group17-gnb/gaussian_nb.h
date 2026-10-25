@@ -1,4 +1,4 @@
-// gaussian_nb.h -- MEMBER 7 owns this declaration (the contract).
+// gaussian_nb.h -- PETER GOWRI STEPHEN owns this declaration (the contract).
 // Member 2 implements training in src/gnb_training.cpp,
 // Member 3 implements inference in src/gnb_inference.cpp.
 #pragma once
@@ -34,6 +34,14 @@ public:
     Vector predictProba(const Vector& x) const override;
     Matrix predictProba(const Matrix& X) const override;
 
+    // ---- Week 4: saving and loading a trained model (plain text file, see src/gnb_save.cpp for the format) ----
+    // save: Member 2 (src/gnb_save.cpp). Throws std::logic_error if the model is not fitted,
+    //       std::runtime_error if the file cannot be written.
+    void save(const std::string& path) const;
+    // load: Member 3 (src/gnb_load.cpp). Throws std::runtime_error if the file is missing or damaged.
+    //       A failed load leaves the model exactly as it was.
+    void load(const std::string& path);
+
     // Read-only access (used by tests and reports)
     // isFitted(), numClasses(), numFeatures() are inherited from Classifier
     std::string name() const override { return "GaussianNB"; }
@@ -53,4 +61,3 @@ private:
     Matrix means_;             // [class][feature]
     Matrix variances_;         // [class][feature]
 };
-
