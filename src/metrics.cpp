@@ -1,13 +1,19 @@
-// metrics.cpp
+// metrics.cpp -- DAVID MARK
 #include "group17-gnb/metrics.h"
 
+#include <algorithm>
+#include <cmath>
 #include <iomanip>
 #include <stdexcept>
 
 ConfusionMatrix confusionMatrix(const Labels& yTrue, const Labels& yPred, int numClasses) {
     if (yTrue.size() != yPred.size()) throw std::invalid_argument("yTrue and yPred size mismatch");
     ConfusionMatrix cm(numClasses, std::vector<int>(numClasses, 0));
-    for (size_t i = 0; i < yTrue.size(); ++i) cm[yTrue[i]][yPred[i]]++;
+    for (size_t i = 0; i < yTrue.size(); ++i) {
+        if (yTrue[i] < 0 || yTrue[i] >= numClasses || yPred[i] < 0 || yPred[i] >= numClasses)
+            throw std::out_of_range("confusionMatrix: class id outside 0..numClasses-1");
+        cm[yTrue[i]][yPred[i]]++;
+    }
     return cm;
 }
 
@@ -70,4 +76,90 @@ void printReport(const ConfusionMatrix& cm, const std::vector<ClassMetrics>& m,
     ClassMetrics avg = macroAverage(m);
     out << "  " << std::setw(12) << std::left << "macro avg" << std::right << std::setw(11) << avg.precision
         << std::setw(9) << avg.recall << std::setw(9) << avg.f1 << std::setw(9) << avg.support << "\n";
+}
+
+ClassMetrics weightedAverage(const std::vector<ClassMetrics>& m) {
+    ClassMetrics avg = {0.0, 0.0, 0.0, 0};
+    int total = 0;
+    for (size_t i = 0; i < m.size(); ++i) total += m[i].support;
+    if (total == 0) return avg;
+    for (size_t i = 0; i < m.size(); ++i) {
+        double w = static_cast<double>(m[i].support) / total;  // a class with more samples counts for more
+        avg.precision += w * m[i].precision;
+        avg.recall += w * m[i].recall;
+        avg.f1 += w * m[i].f1;
+    }
+    avg.support = total;
+    return avg;
+}
+
+Summary summarize(const std::vector<double>& values) {
+    if (values.empty()) throw std::invalid_argument("summarize: no values");
+    Summary s = {0.0, 0.0};
+    for (size_t i = 0; i < values.size(); ++i) s.mean += values[i];
+    s.mean /= static_cast<double>(values.size());
+    if (values.size() > 1) {
+        double sq = 0.0;
+        for (size_t i = 0; i < values.size(); ++i) sq += (values[i] - s.mean) * (values[i] - s.mean);
+        s.stddev = std::sqrt(sq / static_cast<double>(values.size() - 1));
+    }
+    return s;
+}
+
+// ---------------- Week 4 ----------------
+static int totalOf(const ConfusionMatrix& cm) {
+    int n = 0;
+    for (size_t r = 0; r < cm.size(); ++r)
+        for (size_t c = 0; c < cm[r].size(); ++c) n += cm[r][c];
+    return n;
+}
+
+double balancedAccuracy(const ConfusionMatrix& cm) {
+    double sum = 0.0;
+    int used = 0;
+    for (size_t c = 0; c < cm.size(); ++c) {
+        int actual = 0;
+        for (size_t p = 0; p < cm[c].size(); ++p) actual += cm[c][p];
+        if (actual == 0) continue;  // class never occurs: ignore it
+        sum += static_cast<double>(cm[c][c]) / actual;
+        ++used;
+    }
+    if (used == 0) throw std::invalid_argument("balancedAccuracy: empty confusion matrix");
+    return sum / used;
+}
+
+double cohenKappa(const ConfusionMatrix& cm) {
+    int n = totalOf(cm);
+    if (n == 0) throw std::invalid_argument("cohenKappa: empty confusion matrix");
+    double nn = static_cast<double>(n);
+    double correct = 0.0, chance = 0.0;
+    for (size_t c = 0; c < cm.size(); ++c) {
+        double rowSum = 0.0, colSum = 0.0;
+        for (size_t k = 0; k < cm.size(); ++k) {
+            rowSum += cm[c][k];
+            colSum += cm[k][c];
+        }
+        correct += cm[c][c];
+        chance += rowSum * colSum;
+    }
+    double po = correct / nn;
+    double pe = chance / (nn * nn);
+    if (1.0 - pe < 1e-15) return po >= 1.0 - 1e-15 ? 1.0 : 0.0;
+    return (po - pe) / (1.0 - pe);
+}
+
+void printConfusionMatrix(const ConfusionMatrix& cm, const std::vector<std::string>& classNames, std::ostream& out) {
+    size_t k = cm.size();
+    size_t width = 8;
+    for (size_t i = 0; i < classNames.size(); ++i) width = std::max(width, classNames[i].size() + 1);
+    out << "Confusion matrix (rows = true class, columns = predicted class)\n";
+    out << std::setw(static_cast<int>(width)) << " ";
+    for (size_t c = 0; c < k; ++c)
+        out << std::setw(static_cast<int>(width)) << (c < classNames.size() ? classNames[c] : std::to_string(c));
+    out << "\n";
+    for (size_t r = 0; r < k; ++r) {
+        out << std::setw(static_cast<int>(width)) << (r < classNames.size() ? classNames[r] : std::to_string(r));
+        for (size_t c = 0; c < k; ++c) out << std::setw(static_cast<int>(width)) << cm[r][c];
+        out << "\n";
+    }
 }
