@@ -1,4 +1,4 @@
-// dataset.cpp -- MEMBER 1
+// dataset.cpp -- NATURINDA MACKLINE
 #include "group17-gnb/dataset.h"
 
 #include <algorithm>
@@ -181,4 +181,75 @@ std::vector<std::pair<Dataset, Dataset> > kFoldSplit(const Dataset& data, int k,
         }
     }
     return folds;
+}
+
+// ---------------- Week 4 ----------------
+#include <iomanip>
+
+std::vector<FeatureStats> featureStats(const Dataset& data) {
+    if (data.X.empty()) throw std::invalid_argument("featureStats: dataset has no rows");
+    size_t n = data.X.size(), d = data.X[0].size();
+    std::vector<FeatureStats> out(d);
+    for (size_t j = 0; j < d; ++j) {
+        FeatureStats s = {data.X[0][j], data.X[0][j], 0.0, 0.0};
+        for (size_t i = 0; i < n; ++i) {
+            double v = data.X[i][j];
+            s.min = std::min(s.min, v);
+            s.max = std::max(s.max, v);
+            s.mean += v;
+        }
+        s.mean /= static_cast<double>(n);
+        if (n > 1) {
+            double sq = 0.0;
+            for (size_t i = 0; i < n; ++i) sq += (data.X[i][j] - s.mean) * (data.X[i][j] - s.mean);
+            s.stddev = std::sqrt(sq / static_cast<double>(n - 1));
+        }
+        out[j] = s;
+    }
+    return out;
+}
+
+std::vector<int> countPerClass(const Dataset& data) {
+    std::vector<int> counts(data.numClasses(), 0);
+    for (size_t i = 0; i < data.y.size(); ++i)
+        if (data.y[i] >= 0 && data.y[i] < static_cast<int>(counts.size())) counts[data.y[i]]++;
+    return counts;
+}
+
+void printSummary(const Dataset& data, std::ostream& out) {
+    out << "Rows: " << data.X.size() << "   Features: " << (data.X.empty() ? 0 : data.X[0].size())
+        << "   Classes: " << data.numClasses() << "\n";
+    std::vector<int> counts = countPerClass(data);
+    for (size_t c = 0; c < counts.size(); ++c) {
+        double pct = data.y.empty() ? 0.0 : 100.0 * counts[c] / static_cast<double>(data.y.size());
+        out << "  class " << c << " (" << (c < data.classNames.size() ? data.classNames[c] : "?") << "): " << counts[c]
+            << " rows, " << std::fixed << std::setprecision(1) << pct << "%\n";
+    }
+    if (data.X.empty()) return;
+    std::vector<FeatureStats> st = featureStats(data);
+    out << std::left << std::setw(22) << "feature" << std::right << std::setw(10) << "min" << std::setw(10) << "max"
+        << std::setw(10) << "mean" << std::setw(10) << "std" << "\n";
+    for (size_t j = 0; j < st.size(); ++j) {
+        std::string name = j < data.featureNames.size() ? data.featureNames[j] : "f" + std::to_string(j);
+        if (name.size() > 21) name = name.substr(0, 21);
+        out << std::left << std::setw(22) << name << std::right << std::fixed << std::setprecision(3) << std::setw(10)
+            << st[j].min << std::setw(10) << st[j].max << std::setw(10) << st[j].mean << std::setw(10) << st[j].stddev
+            << "\n";
+    }
+    out.unsetf(std::ios::floatfield);
+}
+
+void saveCSV(const Dataset& data, const std::string& path) {
+    std::ofstream out(path.c_str());
+    if (!out) throw std::runtime_error("saveCSV: cannot open '" + path + "' for writing");
+    out << std::setprecision(15);
+    size_t d = data.X.empty() ? data.featureNames.size() : data.X[0].size();
+    for (size_t j = 0; j < d; ++j) out << (j < data.featureNames.size() ? data.featureNames[j] : "f" + std::to_string(j)) << ",";
+    out << "class\n";
+    for (size_t i = 0; i < data.X.size(); ++i) {
+        for (size_t j = 0; j < data.X[i].size(); ++j) out << data.X[i][j] << ",";
+        out << data.classNames[data.y[i]] << "\n";
+    }
+    out.flush();
+    if (!out) throw std::runtime_error("saveCSV: writing to '" + path + "' failed");
 }

@@ -1,5 +1,6 @@
-// dataset.h -- MEMBER 1
+// dataset.h -- NATURINDA MACKLINE
 #pragma once
+#include <iostream>
 #include <utility>
 
 #include "types.h"
@@ -23,3 +24,17 @@ std::pair<Dataset, Dataset> trainTestSplit(const Dataset& data, double testRatio
 // and the class proportions in the folds stay close to the full data.
 // Throws std::invalid_argument if k < 2 or k is larger than the number of samples.
 std::vector<std::pair<Dataset, Dataset> > kFoldSplit(const Dataset& data, int k = 5, unsigned seed = 42);
+
+// ---- Week 4 (Member 1) ----
+struct FeatureStats {
+    double min, max, mean, stddev;  // stddev: sample standard deviation (n-1), 0 when there is one row
+};
+// One entry per feature. Throws std::invalid_argument if the dataset has no rows.
+std::vector<FeatureStats> featureStats(const Dataset& data);
+// Number of rows of each class (index = class id).
+std::vector<int> countPerClass(const Dataset& data);
+// Prints rows/features/classes, the class balance and a min/max/mean/std table.
+void printSummary(const Dataset& data, std::ostream& out = std::cout);
+// Writes the dataset as a CSV that loadCSV can read back (header row, label text in the last column named "class").
+// Numbers keep 15 significant digits. Throws std::runtime_error if the file cannot be written.
+void saveCSV(const Dataset& data, const std::string& path);
