@@ -1,7 +1,7 @@
 // test_gnb.cpp -- MEMBER 5 (Week 2): whole-model test against scikit-learn
 // Reference numbers come from:  GaussianNB().fit(iris.data, iris.target)  in scikit-learn.
-// scikit-learn adds var_smoothing * max(variance) = 3.0955026666666677e-09 to every variance,
-// so we use that same epsilon here to compare like with like.
+// scikit-learn adds var_smoothing * max(variance) = 3.0955026666666677e-09 to every variance.
+// GaussianNB(1e-9, true) does exactly the same, so we compare like with like.
 #include "group17-gnb/dataset.h"
 #include "group17-gnb/gaussian_nb.h"
 #include "group17-gnb/metrics.h"
@@ -10,9 +10,10 @@
 int main() {
     Dataset d = loadCSV(DATA_DIR "/iris.csv");
 
-    GaussianNB model(3.0955026666666677e-09);
+    GaussianNB model(1e-9, true);
     model.fit(d.X, d.y);
     CHECK(model.isFitted() && model.numClasses() == 3 && model.numFeatures() == 4);
+    CHECK_NEAR(model.effectiveEpsilon(), 3.0955026666666677e-09, 1e-15);
 
     // 1. log posteriors of the first 3 samples (scikit-learn _joint_log_likelihood)
     const double ref[3][3] = {{1.0626579418450113, -40.077976575228256, -56.84265356112999},
