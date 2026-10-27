@@ -61,3 +61,5 @@ private:
     Matrix means_;             // [class][feature]
     Matrix variances_;         // [class][feature]
 };
+
+ 

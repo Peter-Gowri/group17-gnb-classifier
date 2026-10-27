@@ -1,11 +1,16 @@
-// main.cpp -- MEMBER 7. Full pipeline: load -> split -> fit -> predict -> report.
+// main.cpp -- PETER GOWRI STEPHEN. Full pipeline: load -> split -> fit -> predict -> report.
 // Usage:
 //   gnb_main [csv] [test_ratio] [seed]     one train/test split (default 0.2 and 42)
 //   gnb_main [csv] --cv K [seed]           K-fold cross-validation
 //   gnb_main [csv] --runs N [test_ratio]   N different random splits (seeds 1..N)
 // Add --smooth to use scikit-learn style relative variance smoothing.
+// Week 4 options:
+//   gnb_main [csv] --summary               describe the dataset (rows, class balance, min/max/mean/std) and stop
+//   gnb_main [csv] [ratio] [seed] --save F train on the training part, then save the model to file F
+//   gnb_main [csv] --load F                load the model in F and test it on every row of the csv (no training)
 #include <cstdlib>
 #include <iostream>
+#include <stdexcept>
 
 #include "group17-gnb/dataset.h"
 #include "group17-gnb/evaluation.h"
@@ -15,12 +20,16 @@
 int main(int argc, char** argv) {
     std::vector<std::string> pos;  // arguments that are not flags
     int cvK = 0, runs = 0;
-    bool smooth = false;
+    bool smooth = false, summary = false;
+    std::string savePath, loadPath;
     for (int i = 1; i < argc; ++i) {
         std::string a = argv[i];
         if (a == "--cv" && i + 1 < argc) cvK = std::atoi(argv[++i]);
         else if (a == "--runs" && i + 1 < argc) runs = std::atoi(argv[++i]);
         else if (a == "--smooth") smooth = true;
+        else if (a == "--summary") summary = true;
+        else if (a == "--save" && i + 1 < argc) savePath = argv[++i];
+        else if (a == "--load" && i + 1 < argc) loadPath = argv[++i];
         else pos.push_back(a);
     }
     std::string path = pos.size() > 0 ? pos[0] : "examples/data/iris.csv";
@@ -33,7 +42,27 @@ int main(int argc, char** argv) {
         std::cout << "Loaded " << data.X.size() << " samples, " << data.featureNames.size() << " features, "
                   << data.numClasses() << " classes\n\n";
 
-        if (cvK > 0) {
+        if (summary) {
+            printSummary(data);
+            return 0;
+        }
+
+        if (!loadPath.empty()) {
+            GaussianNB model;
+            model.load(loadPath);
+            if (model.numFeatures() != static_cast<int>(data.X[0].size()))
+                throw std::runtime_error("the model expects " + std::to_string(model.numFeatures()) +
+                                         " features but the csv has " + std::to_string(data.X[0].size()));
+            if (model.numClasses() != data.numClasses())
+                throw std::runtime_error("the model has " + std::to_string(model.numClasses()) + " classes but the csv has " +
+                                         std::to_string(data.numClasses()));
+            Labels pred = model.predict(data.X);
+            ConfusionMatrix cm = confusionMatrix(data.y, pred, data.numClasses());
+            std::cout << "Loaded model from " << loadPath << ", tested on all " << data.X.size() << " rows\n\n";
+            std::cout << "Accuracy: " << accuracy(data.y, pred) << "\n";
+            std::cout << "Balanced accuracy: " << balancedAccuracy(cm) << "   Cohen's kappa: " << cohenKappa(cm) << "\n\n";
+            printReport(cm, perClassMetrics(cm), data.classNames);
+        } else if (cvK > 0) {
             printEvalResult(crossValidate(data, cvK, seed, 1e-9, smooth),
                             std::to_string(cvK) + "-fold cross-validation (seed " + std::to_string(seed) + ")",
                             data.classNames);
@@ -50,8 +79,13 @@ int main(int argc, char** argv) {
             Labels pred = model.predict(split.second.X);
 
             ConfusionMatrix cm = confusionMatrix(split.second.y, pred, data.numClasses());
-            std::cout << "Accuracy: " << accuracy(split.second.y, pred) << "\n\n";
+            std::cout << "Accuracy: " << accuracy(split.second.y, pred) << "\n";
+            std::cout << "Balanced accuracy: " << balancedAccuracy(cm) << "   Cohen's kappa: " << cohenKappa(cm) << "\n\n";
             printReport(cm, perClassMetrics(cm), data.classNames);
+            if (!savePath.empty()) {
+                model.save(savePath);
+                std::cout << "\nModel saved to " << savePath << "\n";
+            }
         }
     } catch (const std::exception& e) {
         std::cerr << "Error: " << e.what() << "\n";
