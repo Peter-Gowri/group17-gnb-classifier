@@ -5,7 +5,7 @@
 #include "../include/group17-gnb/gaussian_nb.h"
 #include "reference_values.h"
 #include "test_utils.h"
-#define DATA_DIR
+#ifndef DATA_DIR
 #define DATA_DIR "examples/data"
 #endif
 int main() {
