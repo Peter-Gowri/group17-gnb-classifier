@@ -1,4 +1,4 @@
-# CMakeLists.txt -- PETER GOWRI
+# CMakeLists.txt -- peter gowri
 cmake_minimum_required(VERSION 3.10)
 project(group17_gnb CXX)
 
@@ -20,6 +20,11 @@ add_library(gnb ${LIB_SOURCES})
 
 add_executable(gnb_main examples/main.cpp)
 target_link_libraries(gnb_main gnb)
+
+# Week 5: timing benchmark (not a test):  ./gnb_benchmark
+add_executable(gnb_benchmark examples/benchmark.cpp)
+target_link_libraries(gnb_benchmark gnb)
+target_compile_definitions(gnb_benchmark PRIVATE DATA_DIR="${CMAKE_SOURCE_DIR}/examples/data")
 
 # Tests: every tests/test_*.cpp becomes its own test program
 enable_testing()
