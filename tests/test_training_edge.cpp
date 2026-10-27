@@ -5,7 +5,9 @@
 #include "../include/group17-gnb/gaussian_nb.h"
 #include "reference_values.h"
 #include "test_utils.h"
-#define DATA_DIR "data"
+#define DATA_DIR
+#define DATA_DIR "examples/data"
+#endif
 int main() {
     Dataset iris = loadCSV(DATA_DIR "/iris.csv");
 
