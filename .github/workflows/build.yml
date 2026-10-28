@@ -1,0 +1,23 @@
+# build.yml -- PETER GOWRI (Week 4). GitHub builds the project and runs every test on each push and pull request.
+# A green tick on a pull request means: it compiles (C++17, and C++14 for the older MinGW compilers) and all tests pass.
+name: build-and-test
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        std: [14, 17]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure
+        run: cmake -S . -B build -DCMAKE_CXX_STANDARD=${{ matrix.std }}
+      - name: Build
+        run: cmake --build build -j 4
+      - name: Run all tests
+        run: ctest --test-dir build --output-on-failure
