@@ -5,7 +5,7 @@ Design and Implementation of a Gaussian Naive Bayes Classifier from Scratch in C
 |                         |                                               |
 |-------------------------|-----------------------------------------------|
 | **Name**                | PETER GOWRI STEPHEN                           |
-| **Registration number** | 25/U/0857                                     |
+| **Registration number** | 25/U/0856                                    |
 | **Group**               | 17 – Gaussian Naive Bayes in C++              |
 | **Member number**       | 7                                             |
 | **Role**                | Integration, interface and end-to-end program |
@@ -76,4 +76,4 @@ The merge order matters: interface first, then Members 1 to 4, then the integrat
 
 Add cross-validation and repeated testing, a second dataset (Wine), variance smoothing that matches scikit-learn, and the OOP structure requested by the lecturer.
 
-Name: PETER GOWRI STEPHEN Reg. No.: 25/U/0857 
+Name: PETER GOWRI STEPHEN Reg. No.: 25/U/0856 
