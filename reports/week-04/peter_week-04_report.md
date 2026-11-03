@@ -5,7 +5,7 @@ Design and Implementation of a Gaussian Naive Bayes Classifier from Scratch in C
 | | |
 |---|---|
 | **Name** | PETER GOWRI STEPHEN |
-| **Registration number** | 25/U/0857 |
+| **Registration number** | 25/U/0856 |
 | **Group** | 17 – Gaussian Naive Bayes in C++ |
 | **Member number** | 7 |
 | **Role** | Integration, build and automatic checks |
@@ -77,4 +77,4 @@ The full CMake build had never been run before this week. It was run for the fir
 
 Check the whole repository on a clean clone, update the README results with Member 6, and prepare the presentation demo.
 
-Name: PETER GOWRI STEPHEN    Reg. No.: 25/U/0857   
+Name: PETER GOWRI STEPHEN    Reg. No.: 25/U/0856   
