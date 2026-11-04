@@ -1,4 +1,4 @@
-// evaluation.cpp -- PETER GOWRI (Week 3)
+// evaluation.cpp -- PETER GOWRI(Weeks 3 and 5)
 #include "group17-gnb/evaluation.h"
 
 #include <iomanip>
@@ -69,4 +69,15 @@ void printEvalResult(const EvalResult& r, const std::string& title, const std::v
         for (size_t b = 0; b < r.totalCm.size(); ++b) out << std::setw(6) << r.totalCm[a][b];
         out << "\n";
     }
+}
+
+// ---------------- Week 5 ----------------
+Vector binaryScores(const GaussianNB& model, const Matrix& X) {
+    if (model.numClasses() != 2) throw std::invalid_argument("binaryScores: the model must have exactly two classes");
+    Vector s(X.size(), 0.0);
+    for (size_t i = 0; i < X.size(); ++i) {
+        Vector lp = model.logPosteriors(X[i]);
+        s[i] = lp[1] - lp[0];
+    }
+    return s;
 }

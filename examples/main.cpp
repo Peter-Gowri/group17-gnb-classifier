@@ -1,4 +1,4 @@
-// main.cpp -- PETER GOWRI STEPHEN. Full pipeline: load -> split -> fit -> predict -> report.
+// main.cpp -- PETER GOWRI  Full pipeline: load -> split -> fit -> predict -> report.
 // Usage:
 //   gnb_main [csv] [test_ratio] [seed]     one train/test split (default 0.2 and 42)
 //   gnb_main [csv] --cv K [seed]           K-fold cross-validation
@@ -8,6 +8,10 @@
 //   gnb_main [csv] --summary               describe the dataset (rows, class balance, min/max/mean/std) and stop
 //   gnb_main [csv] [ratio] [seed] --save F train on the training part, then save the model to file F
 //   gnb_main [csv] --load F                load the model in F and test it on every row of the csv (no training)
+// Week 5 options:
+//   gnb_main [csv] --metrics               train and test on ALL rows and print one machine-readable line:
+//                                          accuracy,balanced_accuracy,kappa,macro_f1,auc   (auc is NA unless 2 classes)
+//   add --full                             use the complete report (accuracy, balanced accuracy, kappa, tables) 
 #include <cstdlib>
 #include <iostream>
 #include <stdexcept>
@@ -20,7 +24,7 @@
 int main(int argc, char** argv) {
     std::vector<std::string> pos;  // arguments that are not flags
     int cvK = 0, runs = 0;
-    bool smooth = false, summary = false;
+    bool smooth = false, summary = false, metrics = false, full = false;
     std::string savePath, loadPath;
     for (int i = 1; i < argc; ++i) {
         std::string a = argv[i];
@@ -28,6 +32,8 @@ int main(int argc, char** argv) {
         else if (a == "--runs" && i + 1 < argc) runs = std::atoi(argv[++i]);
         else if (a == "--smooth") smooth = true;
         else if (a == "--summary") summary = true;
+        else if (a == "--metrics") metrics = true;
+        else if (a == "--full") full = true;
         else if (a == "--save" && i + 1 < argc) savePath = argv[++i];
         else if (a == "--load" && i + 1 < argc) loadPath = argv[++i];
         else pos.push_back(a);
@@ -44,6 +50,19 @@ int main(int argc, char** argv) {
 
         if (summary) {
             printSummary(data);
+            return 0;
+        }
+
+        if (metrics) {
+            GaussianNB model(1e-9, true);  // same smoothing as scikit-learn, so the numbers can be compared
+            model.fit(data.X, data.y);
+            Labels pred = model.predict(data.X);
+            ConfusionMatrix cm = confusionMatrix(data.y, pred, data.numClasses());
+            std::cout.precision(15);
+            std::cout << "METRICS," << accuracy(data.y, pred) << "," << balancedAccuracy(cm) << "," << cohenKappa(cm) << ","
+                      << macroAverage(perClassMetrics(cm)).f1 << ",";
+            if (data.numClasses() == 2) std::cout << binaryRocAuc(data.y, binaryScores(model, data.X)) << "\n";
+            else std::cout << "NA\n";
             return 0;
         }
 
@@ -81,7 +100,10 @@ int main(int argc, char** argv) {
             ConfusionMatrix cm = confusionMatrix(split.second.y, pred, data.numClasses());
             std::cout << "Accuracy: " << accuracy(split.second.y, pred) << "\n";
             std::cout << "Balanced accuracy: " << balancedAccuracy(cm) << "   Cohen's kappa: " << cohenKappa(cm) << "\n\n";
-            printReport(cm, perClassMetrics(cm), data.classNames);
+            if (full) printFullReport(cm, data.classNames);
+            else printReport(cm, perClassMetrics(cm), data.classNames);
+            if (data.numClasses() == 2)
+                std::cout << "\nROC AUC: " << binaryRocAuc(split.second.y, binaryScores(model, split.second.X)) << "\n";
             if (!savePath.empty()) {
                 model.save(savePath);
                 std::cout << "\nModel saved to " << savePath << "\n";

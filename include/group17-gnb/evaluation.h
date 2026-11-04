@@ -1,7 +1,8 @@
-// evaluation.h -- MEMBER 7 (Week 3): repeated testing, so one lucky or unlucky split cannot fool us.
+// evaluation.h -- PETER GOWRI (Weeks 3 and 5): repeated testing, so one lucky or unlucky split cannot fool us.
 #pragma once
 #include <iostream>
 
+#include "gaussian_nb.h"
 #include "metrics.h"
 #include "types.h"
 
@@ -23,3 +24,9 @@ EvalResult repeatedHoldout(const Dataset& data, int runs = 10, double testRatio 
 
 void printEvalResult(const EvalResult& r, const std::string& title, const std::vector<std::string>& classNames,
                      std::ostream& out = std::cout);
+
+// ---- Week 5 (Member 7) ----
+// For a model with exactly two classes: log P(class 1 | x) - log P(class 0 | x) for every row.
+// A higher value means "more likely class 1". Used as the score for binaryRocAuc (it never saturates like a probability).
+// Throws std::invalid_argument if the model does not have exactly two classes.
+Vector binaryScores(const GaussianNB& model, const Matrix& X);
