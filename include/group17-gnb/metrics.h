@@ -1,4 +1,4 @@
-// metrics.h -- DAVID MARK
+// metrics.h -- MEMBER 4
 #pragma once
 #include <iostream>
 
@@ -41,3 +41,14 @@ double cohenKappa(const ConfusionMatrix& cm);
 // Prints the confusion matrix with class names, rows = true class, columns = predicted class.
 void printConfusionMatrix(const ConfusionMatrix& cm, const std::vector<std::string>& classNames,
                           std::ostream& out = std::cout);
+
+// ---- Week 5 (Member 4) ----
+// Area under the ROC curve for two classes. yTrue holds 0 and 1 (1 = positive class); score is any number where a higher
+// value means "more likely class 1". AUC = probability that a random positive sample gets a higher score than a random
+// negative one; equal scores count one half (same as scikit-learn roc_auc_score).
+// Throws std::invalid_argument if the sizes differ, a label is not 0 or 1, or one of the two classes is missing.
+double binaryRocAuc(const Labels& yTrue, const Vector& score);
+// One complete evaluation block: accuracy, balanced accuracy, kappa, confusion matrix, per-class table,
+// macro and weighted averages.
+void printFullReport(const ConfusionMatrix& cm, const std::vector<std::string>& classNames,
+                     std::ostream& out = std::cout);
