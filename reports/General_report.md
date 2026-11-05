@@ -50,7 +50,7 @@
 |BWAMBALE LYNDON |25/U/0827 |  Member 4  / Metrics: `metrics.h`, `metrics.cpp` (confusion matrix, precision, recall, F1, balanced accuracy, kappa, ROC AUC, reports) / metrics tests |
 | DAVID MARK KIYINGI | | Member 5 / Testing and comparison with scikit-learn (Weeks 1-4), final report and documentation (Week 5) / `test_gnb`, `test_wine`, `test_modelio` |
 |MBAHIMBA MARIA |25/u/08594/PS | Member 6 / Reports and documentation (Weeks 1-4), cancer tests, reference values and the scikit-learn comparison script (Week 5) / `test_cancer`, `compare_with_sklearn.py` |
-| PETER GOWRI STEPHEN | 25/U/0857 | Member 7 (Lead) / shared types, `Classifier` base class, `GaussianNB` class contract, evaluation (`evaluation.h`, `evaluation.cpp`), `gnb_main`, `gnb_benchmark`, CMake, GitHub Actions, merges, `test_evaluation`, `test_oop` |
+| PETER GOWRI STEPHEN | 25/U/0856 | Member 7 (Lead) / shared types, `Classifier` base class, `GaussianNB` class contract, evaluation (`evaluation.h`, `evaluation.cpp`), `gnb_main`, `gnb_benchmark`, CMake, GitHub Actions, merges, `test_evaluation`, `test_oop` |
 
 Members 5 and 6 swapped roles for the final week so that the documents and the cancer tests were both finished on time.
 
