@@ -44,12 +44,12 @@
 
 | Name | Student Number | Project Role / Assigned Module |
 | ----- | ----- | ----- |
-| | | AMUJO MARTHA ERUTE / Data: `dataset.h`, `dataset.cpp` (CSV loader, stratified split, k-fold split, summary, save CSV) / data tests |
-| | | OLANYA STEVEN / Training: `gnb_training.cpp` (priors, means, variances, smoothing) and `gnb_save.cpp` (save the model) / training and synthetic-data tests |
-| | | NATURINDA MACKLYNE / Inference: `gnb_inference.cpp` (log density, predictions, probabilities) and `gnb_load.cpp` (load the model) / extreme-value and load tests |
-| | | BWAMBALE LYNDON / Metrics: `metrics.h`, `metrics.cpp` (confusion matrix, precision, recall, F1, balanced accuracy, kappa, ROC AUC, reports) / metrics tests |
+| AMUJO MARTHA ERUTE|25/U/08685/PS | AMUJO MARTHA ERUTE / Data: `dataset.h`, `dataset.cpp` (CSV loader, stratified split, k-fold split, summary, save CSV) / data tests |
+|OLANYA STEVEN |25/U/1523 |  Member 2 / Training: `gnb_training.cpp` (priors, means, variances, smoothing) and `gnb_save.cpp` (save the model) / training and synthetic-data tests |
+|NATURINDA MACKLYNE | |  Member 3 / Inference: `gnb_inference.cpp` (log density, predictions, probabilities) and `gnb_load.cpp` (load the model) / extreme-value and load tests |
+|BWAMBALE LYNDON |25/U/0827 |  Member 4  / Metrics: `metrics.h`, `metrics.cpp` (confusion matrix, precision, recall, F1, balanced accuracy, kappa, ROC AUC, reports) / metrics tests |
 | DAVID MARK KIYINGI | | Member 5 / Testing and comparison with scikit-learn (Weeks 1-4), final report and documentation (Week 5) / `test_gnb`, `test_wine`, `test_modelio` |
-| | | MBAHIMBA MARIA / Reports and documentation (Weeks 1-4), cancer tests, reference values and the scikit-learn comparison script (Week 5) / `test_cancer`, `compare_with_sklearn.py` |
+|MBAHIMBA MARIA |25/u/08594/PS | Member 6 / Reports and documentation (Weeks 1-4), cancer tests, reference values and the scikit-learn comparison script (Week 5) / `test_cancer`, `compare_with_sklearn.py` |
 | PETER GOWRI STEPHEN | 25/U/0857 | Member 7 (Lead) / shared types, `Classifier` base class, `GaussianNB` class contract, evaluation (`evaluation.h`, `evaluation.cpp`), `gnb_main`, `gnb_benchmark`, CMake, GitHub Actions, merges, `test_evaluation`, `test_oop` |
 
 Members 5 and 6 swapped roles for the final week so that the documents and the cancer tests were both finished on time.
