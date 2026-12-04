@@ -1,0 +1,10 @@
+{
+  "configurations": [
+    {
+      "name": "gnb",
+      "includePath": ["${workspaceFolder}/include", "${workspaceFolder}/tests"],
+      "cppStandard": "c++14"
+    }
+  ],
+  "version": 4
+}

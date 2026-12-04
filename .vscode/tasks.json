@@ -1,0 +1,17 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Run demo",
+      "type": "shell",
+      "command": "g++ -std=c++14 -O2 -Iinclude examples/demo.cpp src/dataset.cpp src/gnb_training.cpp src/gnb_inference.cpp src/gnb_save.cpp src/gnb_load.cpp src/metrics.cpp -o demo && ./demo",
+      "windows": {
+        "command": "g++ -std=c++14 -O2 -Iinclude examples/demo.cpp src/dataset.cpp src/gnb_training.cpp src/gnb_inference.cpp src/gnb_save.cpp src/gnb_load.cpp src/metrics.cpp -o demo; if ($?) { .\\demo }"
+      },
+      "options": { "cwd": "${workspaceFolder}" },
+      "group": { "kind": "build", "isDefault": true },
+      "presentation": { "reveal": "always", "panel": "new" },
+      "problemMatcher": ["$gcc"]
+    }
+  ]
+}
