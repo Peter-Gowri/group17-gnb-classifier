@@ -1,0 +1,254 @@
+Group 17 -- Gaussian Naive Bayes classifier, demonstration
+
+==================================================================
+IRIS  (150 samples, 4 features, 3 classes)
+==================================================================
+Training samples: 120   Test samples: 30   (seed 42)
+
+Predictions on the test samples (the model has never seen these):
+sample  true class        predicted class   confidence  result
+1       virginica         virginica         0.9803      correct
+2       versicolor        versicolor        0.9999      correct
+3       virginica         virginica         1.0000      correct
+4       setosa            setosa            1.0000      correct
+5       virginica         virginica         1.0000      correct
+6       versicolor        versicolor        1.0000      correct
+7       virginica         virginica         1.0000      correct
+8       setosa            setosa            1.0000      correct
+9       versicolor        versicolor        0.9988      correct
+10      setosa            setosa            1.0000      correct
+11      setosa            setosa            1.0000      correct
+12      setosa            setosa            1.0000      correct
+13      versicolor        versicolor        0.7743      correct
+14      setosa            setosa            1.0000      correct
+15      setosa            setosa            1.0000      correct
+16      versicolor        versicolor        0.9555      correct
+17      setosa            setosa            1.0000      correct
+18      versicolor        versicolor        0.8851      correct
+19      virginica         virginica         0.9861      correct
+20      virginica         virginica         1.0000      correct
+21      virginica         virginica         1.0000      correct
+22      setosa            setosa            1.0000      correct
+23      setosa            setosa            1.0000      correct
+24      virginica         versicolor        0.9902      WRONG
+25      versicolor        versicolor        0.5912      correct
+26      virginica         virginica         1.0000      correct
+27      versicolor        versicolor        1.0000      correct
+28      versicolor        versicolor        0.9202      correct
+29      versicolor        versicolor        1.0000      correct
+30      virginica         virginica         0.9993      correct
+
+Correct: 29 of 30   Accuracy: 0.9667
+
+Confusion matrix (rows = true class, columns = predicted class):
+  setosa             10    0    0
+  versicolor          0   10    0
+  virginica           0    1    9
+
+==================================================================
+WINE  (178 samples, 13 features, 3 classes)
+==================================================================
+Training samples: 142   Test samples: 36   (seed 42)
+
+Predictions on the test samples (the model has never seen these):
+sample  true class        predicted class   confidence  result
+1       class_1           class_1           0.9542      correct
+2       class_2           class_2           1.0000      correct
+3       class_2           class_2           1.0000      correct
+4       class_1           class_1           1.0000      correct
+5       class_2           class_2           1.0000      correct
+6       class_1           class_1           1.0000      correct
+7       class_1           class_1           1.0000      correct
+8       class_1           class_1           1.0000      correct
+9       class_0           class_0           0.9999      correct
+10      class_2           class_2           1.0000      correct
+11      class_0           class_0           1.0000      correct
+12      class_1           class_1           1.0000      correct
+13      class_0           class_0           0.9992      correct
+14      class_0           class_0           1.0000      correct
+15      class_1           class_1           0.9998      correct
+16      class_1           class_1           1.0000      correct
+17      class_1           class_1           1.0000      correct
+18      class_2           class_2           1.0000      correct
+19      class_1           class_1           1.0000      correct
+20      class_2           class_2           0.9999      correct
+21      class_0           class_0           0.9922      correct
+22      class_1           class_1           1.0000      correct
+23      class_0           class_0           1.0000      correct
+24      class_0           class_0           0.6391      correct
+25      class_2           class_2           1.0000      correct
+26      class_1           class_1           1.0000      correct
+27      class_1           class_1           1.0000      correct
+28      class_2           class_2           1.0000      correct
+29      class_0           class_0           1.0000      correct
+30      class_0           class_0           1.0000      correct
+31      class_2           class_2           1.0000      correct
+32      class_2           class_2           1.0000      correct
+33      class_0           class_0           1.0000      correct
+34      class_0           class_0           1.0000      correct
+35      class_0           class_0           1.0000      correct
+36      class_1           class_1           1.0000      correct
+
+Correct: 36 of 36   Accuracy: 1.0000
+
+Confusion matrix (rows = true class, columns = predicted class):
+  class_0            12    0    0
+  class_1             0   14    0
+  class_2             0    0   10
+
+==================================================================
+BREAST CANCER  (569 samples, 30 features, 2 classes)
+==================================================================
+Training samples: 456   Test samples: 113   (seed 42)
+
+Predictions on the test samples (the model has never seen these):
+sample  true class        predicted class   confidence  result
+1       benign            benign            1.0000      correct
+2       benign            benign            1.0000      correct
+3       benign            benign            1.0000      correct
+4       malignant         malignant         0.9920      correct
+5       benign            benign            1.0000      correct
+6       benign            benign            1.0000      correct
+7       benign            benign            0.5309      correct
+8       malignant         malignant         1.0000      correct
+9       malignant         malignant         1.0000      correct
+10      benign            benign            1.0000      correct
+11      benign            benign            1.0000      correct
+12      benign            benign            1.0000      correct
+13      benign            benign            1.0000      correct
+14      malignant         malignant         1.0000      correct
+15      benign            benign            1.0000      correct
+16      benign            benign            1.0000      correct
+17      benign            benign            1.0000      correct
+18      benign            benign            1.0000      correct
+19      benign            benign            1.0000      correct
+20      malignant         malignant         1.0000      correct
+21      malignant         malignant         1.0000      correct
+22      benign            benign            1.0000      correct
+23      malignant         malignant         1.0000      correct
+24      malignant         malignant         1.0000      correct
+25      malignant         benign            0.9957      WRONG
+26      benign            benign            1.0000      correct
+27      malignant         malignant         1.0000      correct
+28      benign            benign            1.0000      correct
+29      benign            benign            1.0000      correct
+30      malignant         malignant         1.0000      correct
+31      benign            benign            1.0000      correct
+32      malignant         malignant         1.0000      correct
+33      benign            benign            1.0000      correct
+34      malignant         malignant         1.0000      correct
+35      benign            benign            1.0000      correct
+36      malignant         malignant         1.0000      correct
+37      benign            benign            1.0000      correct
+38      benign            benign            1.0000      correct
+39      benign            benign            1.0000      correct
+40      benign            benign            1.0000      correct
+41      benign            benign            1.0000      correct
+42      benign            benign            1.0000      correct
+43      malignant         malignant         1.0000      correct
+44      malignant         malignant         1.0000      correct
+45      malignant         malignant         1.0000      correct
+46      malignant         malignant         1.0000      correct
+47      benign            benign            1.0000      correct
+48      malignant         malignant         1.0000      correct
+49      benign            benign            1.0000      correct
+50      benign            benign            1.0000      correct
+51      benign            benign            1.0000      correct
+52      malignant         malignant         1.0000      correct
+53      malignant         malignant         1.0000      correct
+54      malignant         malignant         1.0000      correct
+55      malignant         malignant         1.0000      correct
+56      benign            benign            1.0000      correct
+57      benign            benign            1.0000      correct
+58      benign            benign            1.0000      correct
+59      malignant         malignant         1.0000      correct
+60      malignant         malignant         1.0000      correct
+61      benign            benign            1.0000      correct
+62      malignant         malignant         1.0000      correct
+63      benign            benign            1.0000      correct
+64      benign            benign            1.0000      correct
+65      benign            benign            1.0000      correct
+66      benign            benign            1.0000      correct
+67      benign            benign            1.0000      correct
+68      malignant         malignant         1.0000      correct
+69      malignant         malignant         1.0000      correct
+70      benign            benign            1.0000      correct
+71      benign            benign            1.0000      correct
+72      malignant         malignant         1.0000      correct
+73      benign            benign            1.0000      correct
+74      malignant         malignant         1.0000      correct
+75      benign            benign            1.0000      correct
+76      benign            benign            1.0000      correct
+77      benign            benign            1.0000      correct
+78      benign            benign            1.0000      correct
+79      benign            benign            1.0000      correct
+80      benign            benign            1.0000      correct
+81      malignant         malignant         1.0000      correct
+82      benign            benign            0.9470      correct
+83      malignant         malignant         1.0000      correct
+84      benign            malignant         1.0000      WRONG
+85      benign            benign            1.0000      correct
+86      benign            benign            1.0000      correct
+87      benign            benign            0.9780      correct
+88      benign            benign            1.0000      correct
+89      benign            benign            1.0000      correct
+90      benign            benign            1.0000      correct
+91      benign            benign            1.0000      correct
+92      benign            benign            1.0000      correct
+93      benign            benign            1.0000      correct
+94      benign            benign            1.0000      correct
+95      malignant         malignant         1.0000      correct
+96      malignant         malignant         1.0000      correct
+97      malignant         benign            0.8406      WRONG
+98      benign            benign            1.0000      correct
+99      benign            benign            1.0000      correct
+100     malignant         malignant         1.0000      correct
+101     benign            benign            1.0000      correct
+102     benign            malignant         0.9995      WRONG
+103     malignant         malignant         1.0000      correct
+104     malignant         malignant         1.0000      correct
+105     malignant         benign            0.9925      WRONG
+106     benign            benign            1.0000      correct
+107     malignant         malignant         1.0000      correct
+108     benign            malignant         1.0000      WRONG
+109     benign            benign            1.0000      correct
+110     malignant         malignant         1.0000      correct
+111     benign            benign            1.0000      correct
+112     benign            benign            0.6988      correct
+113     malignant         benign            1.0000      WRONG
+
+Correct: 106 of 113   Accuracy: 0.9381
+
+Confusion matrix (rows = true class, columns = predicted class):
+  malignant          38    4
+  benign              3   68
+
+==================================================================
+New flowers (trained on all 150 Iris samples)
+==================================================================
+Measurements: sepal length, sepal width, petal length, petal width
+
+Flower 1: 5.1000, 3.5000, 1.4000, 0.2000
+  Predicted class: setosa
+    setosa          1.0000
+    versicolor      0.0000
+    virginica       0.0000
+
+Flower 2: 6.5000, 3.0000, 5.5000, 2.0000
+  Predicted class: virginica
+    setosa          0.0000
+    versicolor      0.0001
+    virginica       0.9999
+
+Flower 3: 5.9000, 3.0000, 5.1000, 1.8000
+  Predicted class: virginica
+    setosa          0.0000
+    versicolor      0.0560
+    virginica       0.9440
+
+Flower 4: 6.0000, 2.8000, 4.3000, 1.3000
+  Predicted class: versicolor
+    setosa          0.0000
+    versicolor      0.9994
+    virginica       0.0006
+
